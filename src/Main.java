@@ -1,15 +1,33 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import java.util.Arrays;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+public class Main {
+
+    public static void main(String[] args) {
+        int[] nums = {1, 1, 1, 2, 2, 3, 3, 3, 3};
+
+        System.out.println("Исходный массив: " + Arrays.toString(nums));
+
+        int[] result = removeDuplicates(nums);
+
+        System.out.println("Результат без дубликатов: " + Arrays.toString(result));
+    }
+
+    /**
+     * Удаляет дубликаты из отсортированного массива с помощью алгоритма two-pointers.
+     * Возвращает новый массив без дубликатов.
+     */
+    public static int[] removeDuplicates(int[] nums) {
+        if (nums.length == 0) return new int[0];
+
+        int writeIndex = 1; // указывает, куда писать следующий уникальный элемент
+
+        for (int readIndex = 1; readIndex < nums.length; readIndex++) {
+            if (nums[readIndex] != nums[readIndex - 1]) {
+                nums[writeIndex] = nums[readIndex];
+                writeIndex++;
+            }
         }
+
+        return Arrays.copyOf(nums, writeIndex);
     }
 }
